@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fake News Detector</title>
+</head>
+<body>
+
+<h2>Financial Fake News Detection</h2>
+
+<textarea id="tweet" placeholder="Enter tweet" rows="4" cols="50"></textarea><br><br>
+
+<input id="likes" type="number" placeholder="Likes"><br><br>
+<input id="retweets" type="number" placeholder="Retweets"><br><br>
+<input id="comments" type="number" placeholder="Comments"><br><br>
+
+<label>
+    Verified:
+    <input id="verified" type="checkbox">
+</label><br><br>
+
+<button onclick="analyze()">Analyze</button>
+
+<h3>Result:</h3>
+<pre id="result"></pre>
+
+<script>
+async function analyze() {
+
+    const data = {
+        tweet: document.getElementById("tweet").value,
+        likes: parseInt(document.getElementById("likes").value),
+        retweets: parseInt(document.getElementById("retweets").value),
+        comments: parseInt(document.getElementById("comments").value),
+        verified: document.getElementById("verified").checked,
+        time_range: "1w"
+    };
+
+    const response = await fetch("http://127.0.0.1:8000/analyze", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+    });
+
+    const result = await response.json();
+
+    document.getElementById("result").innerText = JSON.stringify(result, null, 2);
+}
+</script>
+
+</body>
+</html>
